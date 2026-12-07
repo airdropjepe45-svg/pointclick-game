@@ -1,8 +1,8 @@
 # Developed in the Dark — a darkroom mystery
 
-[![Best point and click game](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
-[![Rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/airdropjepe45-svg/pointclick-entry/rank.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
-[![Reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/airdropjepe45-svg/pointclick-entry/reward.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
+[![make.fun · best-point-and-click-game-20261206-2000](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/airdropjepe45-svg/pointclick-game/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/airdropjepe45-svg/pointclick-game/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 
 A point-and-click mystery set in a red-lit photo darkroom on Alder Lane.
 You are Sana, the printer. A stranger left a roll of film on the counter with
