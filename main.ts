@@ -1,12 +1,16 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Developed in the Dark — a point and click game (Node 22, standard library only).
+//
+// Sana, a darkroom printer on Alder Lane, develops three rolls of a stranger's film; each
+// print hides a clue. The game is this directory's game/ folder: plain static files a
+// desktop browser loads offline (game/index.html and its ES modules under game/src/, no
+// library and no network request). This program hands it in: it copies game/ and
+// screenshots/ from beside this file to /output and writes /output/dossier.json, the
+// summary the judge reads, with the vendored make.fun library.
+//
+// The game, in brief: develop three chemical-timed rolls, enlarge each print to find a
+// hidden number (14), open the combination drawer, and let Mrs. Anselm remember whether
+// you were honest about what you saw. Two branches (honest / silent) both end CASE CLOSED.
+// Screenshots live in screenshots/ (the first by name is the cover).
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +25,13 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Fail fast with a clear message if the game's entry page is missing, instead of
+// copying an empty game/ folder and letting the dossier step refuse it later.
+const gameIndex = join(here, 'game', 'index.html');
+if (!existsSync(gameIndex)) {
+  throw new Error(`main.ts: game/index.html is missing at ${gameIndex} — nothing to hand in`);
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -43,6 +54,11 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  // Deterministic summary on stdout only — never written into the dossier, so the
+  // two grader runs still produce byte-identical dossier.json.
+  const gameFiles = readdirSync(join(out, 'game'), { recursive: true }).length;
+  const shotFiles = readdirSync(join(out, 'screenshots')).filter((f) => !f.startsWith('.')).length;
+  console.log(`Developed in the Dark: handed in ${gameFiles} game entries and ${shotFiles} screenshots to ${out}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
